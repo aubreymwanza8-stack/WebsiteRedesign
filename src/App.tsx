@@ -1,5 +1,4 @@
 import { FormEvent, useState } from "react";
-import logo from "./imports/TATIMA_MARKETING_LOGO_1.png";
 
 type IconName =
   | "arrow"
@@ -34,6 +33,35 @@ const Icon = ({ name }: { name: IconName }) => {
   );
 };
 
+const BrandLogo = ({ light = false }: { light?: boolean }) => (
+  <svg className="brand-logo" viewBox="0 0 320 78" role="img" aria-label="Tatima Marketing">
+    <g className="brand-ribbon">
+      <path className="ribbon-silver" d="M9 35c26-34 49-32 63-13 4 5 7 11 9 17-11-17-22-20-34-10-8 6-15 17-23 29Z" />
+      <path className="ribbon-indigo" d="M60 39c10 15 21 18 34 10 14-8 25-25 36-46l14 9c-14 27-31 47-49 55-18 8-32 0-40-18Z" />
+      <g className="silver-pixels">
+        <rect x="5" y="48" width="7" height="7" transform="rotate(33 5 48)" />
+        <rect x="14" y="51" width="7" height="7" transform="rotate(33 14 51)" />
+        <rect x="2" y="59" width="7" height="7" transform="rotate(33 2 59)" />
+        <rect x="11" y="62" width="7" height="7" transform="rotate(33 11 62)" />
+        <rect x="20" y="56" width="7" height="7" transform="rotate(33 20 56)" />
+      </g>
+      <g className="indigo-pixels">
+        <rect x="133" y="0" width="7" height="7" transform="rotate(33 133 0)" />
+        <rect x="143" y="4" width="7" height="7" transform="rotate(33 143 4)" />
+        <rect x="137" y="11" width="7" height="7" transform="rotate(33 137 11)" />
+        <rect x="149" y="0" width="7" height="7" transform="rotate(33 149 0)" />
+        <rect x="153" y="10" width="7" height="7" transform="rotate(33 153 10)" />
+      </g>
+    </g>
+    <text className={light ? "brand-wordmark brand-wordmark-light" : "brand-wordmark"} x="165" y="42">
+      TATIMA
+    </text>
+    <text className={light ? "brand-tagline brand-tagline-light" : "brand-tagline"} x="166" y="59">
+      MARKETING
+    </text>
+  </svg>
+);
+
 const services = [
   { icon: "message" as IconName, number: "01", title: "Bulk SMS marketing", text: "Reach customers instantly across every Zimbabwean network, with scheduling, templates and clear campaign analytics." },
   { icon: "globe" as IconName, number: "02", title: "Web development", text: "Fast, mobile-first websites built to turn visits into enquiries and help your business look credible everywhere." },
@@ -63,7 +91,7 @@ function ProjectsPage({
     <main className="projects-page">
       <header className="site-header projects-header">
         <a className="brand" href="/" aria-label="Tatima Marketing home">
-          <img src={logo} alt="Tatima Marketing" />
+          <BrandLogo light />
         </a>
         <nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
           <a href="/#services" onClick={closeMenu}>Services</a>
@@ -153,7 +181,7 @@ function ProjectsPage({
 
       <footer>
         <div className="footer-top">
-          <a className="brand footer-brand" href="/"><img src={logo} alt="Tatima Marketing" /></a>
+          <a className="brand footer-brand" href="/"><BrandLogo light /></a>
           <p>Smart digital solutions for ambitious Zimbabwean businesses.</p>
           <div className="footer-links"><a href="/#services">Services</a><a href="/#process">Process</a><a href="/projects">Projects</a><a href="/#contact">Contact</a></div>
         </div>
@@ -182,7 +210,7 @@ export default function App() {
     <main>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Tatima Marketing home" onClick={closeMenu}>
-          <img src={logo} alt="Tatima Marketing" />
+          <BrandLogo />
         </a>
         <nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
           <a href="#services" onClick={closeMenu}>Services</a>
@@ -383,7 +411,7 @@ export default function App() {
 
       <footer>
         <div className="footer-top">
-          <a className="brand footer-brand" href="#top"><img src={logo} alt="Tatima Marketing" /></a>
+          <a className="brand footer-brand" href="#top"><BrandLogo light /></a>
           <p>Smart digital solutions for ambitious Zimbabwean businesses.</p>
           <div className="footer-links"><a href="#services">Services</a><a href="#process">Process</a><a href="/projects">Projects</a><a href="#contact">Contact</a></div>
         </div>

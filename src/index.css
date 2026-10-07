@@ -38,8 +38,14 @@ svg { width: 1.25em; height: 1.25em; flex: 0 0 auto; }
   inset: 0 0 auto;
   z-index: 20;
 }
-.brand { width: 156px; height: 58px; overflow: hidden; display: block; }
-.brand img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.brand { width: 176px; height: 58px; display: block; }
+.brand-logo { width: 100%; height: 100%; display: block; overflow: visible; }
+.ribbon-silver, .silver-pixels { fill: var(--silver); }
+.ribbon-indigo, .indigo-pixels { fill: var(--indigo); }
+.brand-wordmark { fill: var(--indigo-deep); font-family: "DM Serif Display", serif; font-size: 27px; letter-spacing: 1.5px; }
+.brand-tagline { fill: #77788a; font-family: "Manrope", sans-serif; font-size: 8px; font-weight: 700; letter-spacing: 4.2px; }
+.brand-wordmark-light { fill: var(--white); }
+.brand-tagline-light { fill: #aaa9c1; }
 .nav-links { display: flex; justify-content: center; gap: clamp(24px, 3vw, 48px); }
 .nav-links a, .footer-links a { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: color .2s; }
 .nav-links a:hover, .footer-links a:hover { color: var(--purple); }
@@ -221,8 +227,8 @@ h1 em, h2 em { color: var(--purple); font-weight: inherit; }
 
 footer { padding: 60px 7vw 25px; background: #0e0d32; color: var(--white); }
 .footer-top { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 40px; padding-bottom: 45px; }
-.footer-brand { width: 135px; background: var(--white); border-radius: 3px; padding: 4px; }
-.footer-brand img { mix-blend-mode: normal; }
+.footer-brand { width: 176px; }
+.footer-brand .ribbon-indigo, .footer-brand .indigo-pixels { fill: var(--purple); }
 .footer-top > p { margin: 0; color: #a2a1b6; font-size: 12px; line-height: 1.7; }
 .footer-links { display: flex; justify-content: end; gap: 28px; }
 .footer-links a { color: #d2d1dc; font-size: 10px; }
@@ -230,8 +236,7 @@ footer { padding: 60px 7vw 25px; background: #0e0d32; color: var(--white); }
 
 .projects-page { background: var(--paper); }
 .projects-header { position: absolute; color: var(--white); }
-.projects-header .brand { padding: 3px; border-radius: 3px; background: var(--white); }
-.projects-header .brand img { mix-blend-mode: normal; }
+.projects-header .ribbon-indigo, .projects-header .indigo-pixels { fill: var(--lime); }
 .projects-header .nav-links a { color: #d1d0e3; }
 .projects-header .nav-links a:hover, .projects-header .nav-links a.active { color: var(--lime); }
 .projects-header .button { color: var(--ink); background: var(--lime); }
