@@ -50,6 +50,119 @@ const steps = [
   ["04", "Grow", "After launch, we provide training and responsive local support to keep your investment performing."],
 ];
 
+function ProjectsPage({
+  menuOpen,
+  setMenuOpen,
+}: {
+  menuOpen: boolean;
+  setMenuOpen: (open: boolean) => void;
+}) {
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <main className="projects-page">
+      <header className="site-header projects-header">
+        <a className="brand" href="/" aria-label="Tatima Marketing home">
+          <img src={logo} alt="Tatima Marketing" />
+        </a>
+        <nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
+          <a href="/#services" onClick={closeMenu}>Services</a>
+          <a href="/#sms" onClick={closeMenu}>Bulk SMS</a>
+          <a href="/#process" onClick={closeMenu}>Our process</a>
+          <a className="active" href="/projects" onClick={closeMenu}>Projects</a>
+        </nav>
+        <a className="button button-small header-cta" href="/#contact">Let&apos;s talk <Icon name="arrow" /></a>
+        <button className="menu-button" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+          <span />
+          <span />
+        </button>
+      </header>
+
+      <section className="projects-hero">
+        <div>
+          <p className="eyebrow light"><span /> Selected work</p>
+          <h1>Built for<br /><em>real progress.</em></h1>
+        </div>
+        <div className="projects-intro">
+          <p>A growing collection of websites, platforms and brand experiences created for ambitious organisations.</p>
+          <span>Project archive · 2025</span>
+        </div>
+      </section>
+
+      <section className="project-archive section">
+        <div className="archive-heading">
+          <p className="eyebrow"><span /> The archive</p>
+          <p>We&apos;re preparing the full stories behind our latest work. Each project will include the challenge, our approach and the result.</p>
+        </div>
+        <div className="project-preview-grid">
+          <article className="project-preview project-preview-primary">
+            <div className="project-art project-art-web">
+              <div className="browser-mockup">
+                <span /><span /><span />
+                <div className="mockup-nav" />
+                <div className="mockup-title" />
+                <div className="mockup-copy" />
+                <div className="mockup-button" />
+              </div>
+            </div>
+            <div className="project-preview-copy">
+              <span>01 / Digital presence</span>
+              <h2>Websites that make a strong first impression.</h2>
+              <p>Strategic, responsive experiences designed to communicate clearly and turn attention into action.</p>
+            </div>
+          </article>
+
+          <article className="project-preview">
+            <div className="project-art project-art-platform">
+              <div className="platform-panel">
+                <div><span /><span /></div>
+                <i /><i /><i /><i />
+              </div>
+              <div className="platform-stat"><strong>98.7%</strong><span>Performance</span></div>
+            </div>
+            <div className="project-preview-copy">
+              <span>02 / Digital products</span>
+              <h2>Platforms built around the people using them.</h2>
+              <p>Purposeful tools and systems that simplify operations and help teams make better decisions.</p>
+            </div>
+          </article>
+
+          <article className="project-preview">
+            <div className="project-art project-art-brand">
+              <div className="brand-orbit"><b>T</b></div>
+              <span className="brand-chip chip-one">Identity</span>
+              <span className="brand-chip chip-two">Direction</span>
+            </div>
+            <div className="project-preview-copy">
+              <span>03 / Brand systems</span>
+              <h2>Identities made to be remembered.</h2>
+              <p>Distinctive visual systems that build recognition and give growing organisations room to evolve.</p>
+            </div>
+          </article>
+        </div>
+
+        <div className="archive-notice">
+          <div>
+            <p className="eyebrow"><span /> Coming into view</p>
+            <h2>New case studies<br />will land here soon.</h2>
+          </div>
+          <p>Have something ambitious in mind? Your project could be the next story we tell.</p>
+          <a className="button" href="/#contact">Start a project <Icon name="arrow" /></a>
+        </div>
+      </section>
+
+      <footer>
+        <div className="footer-top">
+          <a className="brand footer-brand" href="/"><img src={logo} alt="Tatima Marketing" /></a>
+          <p>Smart digital solutions for ambitious Zimbabwean businesses.</p>
+          <div className="footer-links"><a href="/#services">Services</a><a href="/#process">Process</a><a href="/projects">Projects</a><a href="/#contact">Contact</a></div>
+        </div>
+        <div className="footer-bottom"><span>© 2025 Tatima Marketing Pvt Ltd.</span><span>Eastlea, Harare, Zimbabwe</span><a href="https://www.tatima.co.zw">tatima.co.zw</a></div>
+      </footer>
+    </main>
+  );
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sent, setSent] = useState(false);
@@ -61,6 +174,10 @@ export default function App() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  if (window.location.pathname.replace(/\/$/, "") === "/projects") {
+    return <ProjectsPage menuOpen={menuOpen} setMenuOpen={setMenuOpen} />;
+  }
+
   return (
     <main>
       <header className="site-header">
@@ -71,7 +188,7 @@ export default function App() {
           <a href="#services" onClick={closeMenu}>Services</a>
           <a href="#sms" onClick={closeMenu}>Bulk SMS</a>
           <a href="#process" onClick={closeMenu}>Our process</a>
-          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="/projects" onClick={closeMenu}>Projects</a>
         </nav>
         <a className="button button-small header-cta" href="#contact">Let&apos;s talk <Icon name="arrow" /></a>
         <button className="menu-button" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
@@ -268,7 +385,7 @@ export default function App() {
         <div className="footer-top">
           <a className="brand footer-brand" href="#top"><img src={logo} alt="Tatima Marketing" /></a>
           <p>Smart digital solutions for ambitious Zimbabwean businesses.</p>
-          <div className="footer-links"><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+          <div className="footer-links"><a href="#services">Services</a><a href="#process">Process</a><a href="/projects">Projects</a><a href="#contact">Contact</a></div>
         </div>
         <div className="footer-bottom"><span>© 2025 Tatima Marketing Pvt Ltd.</span><span>Eastlea, Harare, Zimbabwe</span><a href="https://www.tatima.co.zw">tatima.co.zw</a></div>
       </footer>
