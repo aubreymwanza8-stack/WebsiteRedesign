@@ -83,7 +83,7 @@ const projects = [
   { name: "Conald Ventures", domain: "conaldventures.com", url: "https://www.conaldventures.com", initials: "CV", tone: "project-conald" },
   { name: "Accos Tax Consulting", domain: "accostaxconsulting.com", url: "https://www.accostaxconsulting.com", initials: "AT", tone: "project-accos" },
   { name: "Exquisite Detailing", domain: "exquisitedetailing.store", url: "https://www.exquisitedetailing.store", initials: "ED", tone: "project-exquisite" },
-  { name: "Stylicol", domain: "stylicol.co.zw", url: "https://www.stylicol.co.zw", initials: "ST", tone: "project-stylicol" },
+  { name: "Stylicol Consultancy", domain: "stylicol.co.zw", url: "https://www.stylicol.co.zw", initials: "SC", tone: "project-stylicol" },
   { name: "Neppla Construction", domain: "nepplaconstruction.co.zw", url: "https://www.nepplaconstruction.co.zw", initials: "NC", tone: "project-neppla" },
 ];
 
