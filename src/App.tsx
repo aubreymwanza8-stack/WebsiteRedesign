@@ -78,6 +78,15 @@ const steps = [
   ["04", "Grow", "After launch, we provide training and responsive local support to keep your investment performing."],
 ];
 
+const projects = [
+  { name: "Tatima Tech Store", domain: "tatimatechstore.co.zw", url: "https://www.tatimatechstore.co.zw", initials: "TT", tone: "project-tech" },
+  { name: "Conald Ventures", domain: "conaldventures.com", url: "https://www.conaldventures.com", initials: "CV", tone: "project-conald" },
+  { name: "Accos Tax Consulting", domain: "accostaxconsulting.com", url: "https://www.accostaxconsulting.com", initials: "AT", tone: "project-accos" },
+  { name: "Exquisite Detailing", domain: "exquisitedetailing.store", url: "https://www.exquisitedetailing.store", initials: "ED", tone: "project-exquisite" },
+  { name: "Stylicol", domain: "stylicol.co.zw", url: "https://www.stylicol.co.zw", initials: "ST", tone: "project-stylicol" },
+  { name: "Neppla Construction", domain: "nepplaconstruction.co.zw", url: "https://www.nepplaconstruction.co.zw", initials: "NC", tone: "project-neppla" },
+];
+
 function ProjectsPage({
   menuOpen,
   setMenuOpen,
@@ -112,69 +121,46 @@ function ProjectsPage({
           <h1>Built for<br /><em>real progress.</em></h1>
         </div>
         <div className="projects-intro">
-          <p>A growing collection of websites, platforms and brand experiences created for ambitious organisations.</p>
-          <span>Project archive · 2025</span>
+          <p>A collection of digital experiences created for ambitious businesses across retail, consulting, construction and more.</p>
+          <span>Selected launches · 2025</span>
         </div>
       </section>
 
       <section className="project-archive section">
         <div className="archive-heading">
           <p className="eyebrow"><span /> The archive</p>
-          <p>We&apos;re preparing the full stories behind our latest work. Each project will include the challenge, our approach and the result.</p>
+          <p>Explore a selection of live websites we&apos;ve designed and built. Every experience is shaped around the client&apos;s goals, audience and next stage of growth.</p>
         </div>
-        <div className="project-preview-grid">
-          <article className="project-preview project-preview-primary">
-            <div className="project-art project-art-web">
-              <div className="browser-mockup">
-                <span /><span /><span />
-                <div className="mockup-nav" />
-                <div className="mockup-title" />
-                <div className="mockup-copy" />
-                <div className="mockup-button" />
+        <div className="live-project-grid">
+          {projects.map((project, index) => (
+            <article className={`project-site-card ${project.tone}`} key={project.domain}>
+              <a className="site-preview" href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name}`}>
+                <div className="site-browser-bar"><i /><i /><i /><span>{project.domain}</span></div>
+                <div className="site-preview-content">
+                  <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
+                  <strong>{project.initials}</strong>
+                  <div className="site-lines"><i /><i /><i /></div>
+                  <span className="visit-project">View live site <Icon name="arrow" /></span>
+                </div>
+              </a>
+              <div className="project-site-info">
+                <div>
+                  <span>Website design &amp; development</span>
+                  <h2>{project.name}</h2>
+                </div>
+                <a href={project.url} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} website`}><Icon name="arrow" /></a>
               </div>
-            </div>
-            <div className="project-preview-copy">
-              <span>01 / Digital presence</span>
-              <h2>Websites that make a strong first impression.</h2>
-              <p>Strategic, responsive experiences designed to communicate clearly and turn attention into action.</p>
-            </div>
-          </article>
-
-          <article className="project-preview">
-            <div className="project-art project-art-platform">
-              <div className="platform-panel">
-                <div><span /><span /></div>
-                <i /><i /><i /><i />
-              </div>
-              <div className="platform-stat"><strong>98.7%</strong><span>Performance</span></div>
-            </div>
-            <div className="project-preview-copy">
-              <span>02 / Digital products</span>
-              <h2>Platforms built around the people using them.</h2>
-              <p>Purposeful tools and systems that simplify operations and help teams make better decisions.</p>
-            </div>
-          </article>
-
-          <article className="project-preview">
-            <div className="project-art project-art-brand">
-              <div className="brand-orbit"><b>T</b></div>
-              <span className="brand-chip chip-one">Identity</span>
-              <span className="brand-chip chip-two">Direction</span>
-            </div>
-            <div className="project-preview-copy">
-              <span>03 / Brand systems</span>
-              <h2>Identities made to be remembered.</h2>
-              <p>Distinctive visual systems that build recognition and give growing organisations room to evolve.</p>
-            </div>
-          </article>
+              <p>{project.domain}</p>
+            </article>
+          ))}
         </div>
 
         <div className="archive-notice">
           <div>
-            <p className="eyebrow"><span /> Coming into view</p>
-            <h2>New case studies<br />will land here soon.</h2>
+            <p className="eyebrow"><span /> Your turn</p>
+            <h2>Let&apos;s make your<br />next move matter.</h2>
           </div>
-          <p>Have something ambitious in mind? Your project could be the next story we tell.</p>
+          <p>Have something ambitious in mind? Your business could be the next story we help bring to life.</p>
           <a className="button" href="/#contact">Start a project <Icon name="arrow" /></a>
         </div>
       </section>

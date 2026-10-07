@@ -271,6 +271,45 @@ footer { padding: 60px 7vw 25px; background: #0e0d32; color: var(--white); }
 .projects-intro span { color: #9695ad; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .archive-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 12vw; margin-bottom: 70px; }
 .archive-heading > p:last-child { max-width: 520px; margin: 0; color: #68697b; font-size: 15px; line-height: 1.8; }
+.live-project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px 34px; }
+.project-site-card > p { margin: 9px 0 0; color: #8a8a98; font-size: 10px; letter-spacing: .04em; }
+.site-preview { min-height: 430px; display: flex; flex-direction: column; overflow: hidden; position: relative; background: var(--project-bg); }
+.site-preview::after {
+  content: "";
+  width: 330px;
+  height: 330px;
+  position: absolute;
+  right: -100px;
+  bottom: -120px;
+  border: 1px solid var(--project-line);
+  border-radius: 50%;
+  box-shadow: 0 0 0 65px var(--project-halo);
+  transition: transform .5s ease;
+}
+.site-preview:hover::after { transform: scale(1.12); }
+.site-browser-bar { height: 42px; padding: 0 17px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--project-line); background: rgba(255,255,255,.08); }
+.site-browser-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--project-muted); }
+.site-browser-bar span { margin-left: 10px; color: var(--project-muted); font-size: 8px; letter-spacing: .05em; }
+.site-preview-content { flex: 1; padding: 38px; display: flex; flex-direction: column; align-items: flex-start; position: relative; z-index: 1; color: var(--project-ink); }
+.project-index { color: var(--project-muted); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.site-preview-content > strong { margin: auto 0 18px; font-family: "DM Serif Display", serif; font-size: clamp(70px, 8vw, 118px); font-weight: 400; line-height: .8; letter-spacing: -.06em; }
+.site-lines { width: 42%; display: grid; gap: 7px; }
+.site-lines i { height: 3px; display: block; background: var(--project-line); }
+.site-lines i:nth-child(2) { width: 78%; }
+.site-lines i:nth-child(3) { width: 56%; }
+.visit-project { position: absolute; right: 30px; bottom: 30px; display: flex; align-items: center; gap: 9px; padding: 10px 14px; border-radius: 30px; color: var(--project-button-ink); background: var(--project-accent); font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s; }
+.site-preview:hover .visit-project { opacity: 1; transform: translateY(0); }
+.project-site-info { padding-top: 24px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.project-site-info > div > span { color: var(--purple); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.project-site-info h2 { margin: 9px 0 0; font-size: clamp(30px, 3vw, 42px); }
+.project-site-info > a { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--indigo); transition: color .2s, background .2s, transform .2s; }
+.project-site-info > a:hover { color: var(--white); background: var(--indigo); transform: translate(2px, -2px); }
+.project-tech { --project-bg: #171643; --project-ink: #ffffff; --project-muted: #9998b0; --project-line: rgba(255,255,255,.18); --project-halo: rgba(113,104,215,.13); --project-accent: #d9f36f; --project-button-ink: #10103e; }
+.project-conald { --project-bg: #e3e7e0; --project-ink: #23372d; --project-muted: #78857d; --project-line: rgba(35,55,45,.19); --project-halo: rgba(35,55,45,.06); --project-accent: #23372d; --project-button-ink: #ffffff; }
+.project-accos { --project-bg: #e8e4db; --project-ink: #5e482c; --project-muted: #9d8e78; --project-line: rgba(94,72,44,.2); --project-halo: rgba(94,72,44,.06); --project-accent: #c9a66b; --project-button-ink: #2e2417; }
+.project-exquisite { --project-bg: #15171b; --project-ink: #f3f4f5; --project-muted: #878b92; --project-line: rgba(255,255,255,.16); --project-halo: rgba(255,255,255,.04); --project-accent: #ffffff; --project-button-ink: #15171b; }
+.project-stylicol { --project-bg: #f2d9dc; --project-ink: #722e47; --project-muted: #a36e80; --project-line: rgba(114,46,71,.18); --project-halo: rgba(114,46,71,.05); --project-accent: #722e47; --project-button-ink: #ffffff; }
+.project-neppla { --project-bg: #dbe2e8; --project-ink: #25384b; --project-muted: #71808e; --project-line: rgba(37,56,75,.18); --project-halo: rgba(37,56,75,.05); --project-accent: #e2a739; --project-button-ink: #25384b; }
 .project-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 90px 34px; }
 .project-preview-primary { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr .75fr; gap: 5vw; align-items: center; }
 .project-art { min-height: 420px; position: relative; display: grid; place-items: center; overflow: hidden; background: #e9e8f0; }
@@ -354,6 +393,7 @@ footer { padding: 60px 7vw 25px; background: #0e0d32; color: var(--white); }
   .projects-hero { min-height: 660px; padding: 150px 6vw 80px; grid-template-columns: 1fr; gap: 55px; }
   .archive-heading { grid-template-columns: 1fr; gap: 20px; }
   .project-preview-grid { grid-template-columns: 1fr; }
+  .live-project-grid { grid-template-columns: 1fr; gap: 65px; }
   .project-preview-primary { grid-column: auto; display: block; }
   .project-preview-primary .project-art, .project-art { min-height: 450px; }
   .archive-notice { padding: 50px 35px; grid-template-columns: 1fr; align-items: start; }
@@ -383,6 +423,9 @@ footer { padding: 60px 7vw 25px; background: #0e0d32; color: var(--white); }
   .projects-hero { padding-inline: 20px; }
   .projects-hero h1 { font-size: 62px; }
   .project-preview-grid { gap: 65px; }
+  .site-preview { min-height: 340px; }
+  .site-preview-content { padding: 27px; }
+  .visit-project { opacity: 1; right: 22px; bottom: 22px; transform: none; }
   .project-preview-primary .project-art, .project-art { min-height: 340px; }
   .browser-mockup { width: 80%; height: 68%; padding: 16px 20px; }
   .mockup-title { height: 38px; }
