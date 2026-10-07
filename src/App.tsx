@@ -79,7 +79,7 @@ const steps = [
 ];
 
 const projects = [
-  { name: "Tatima Tech Store", domain: "tatimatechstore.co.zw", url: "https://www.tatimatechstore.co.zw", initials: "TT", tone: "project-tech" },
+  { name: "Tatima Tech Store", domain: "tatimatechstore.co.zw", url: "https://tatimatechstore.co.zw", initials: "TT", tone: "project-tech" },
   { name: "Conald Ventures", domain: "conaldventures.com", url: "https://www.conaldventures.com", initials: "CV", tone: "project-conald" },
   { name: "Accos Tax Consulting", domain: "accostaxconsulting.com", url: "https://www.accostaxconsulting.com", initials: "AT", tone: "project-accos" },
   { name: "Exquisite Detailing", domain: "exquisitedetailing.store", url: "https://www.exquisitedetailing.store", initials: "ED", tone: "project-exquisite" },
@@ -134,15 +134,20 @@ function ProjectsPage({
         <div className="live-project-grid">
           {projects.map((project, index) => (
             <article className={`project-site-card ${project.tone}`} key={project.domain}>
-              <a className="site-preview" href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name}`}>
+              <div className="site-preview">
                 <div className="site-browser-bar"><i /><i /><i /><span>{project.domain}</span></div>
-                <div className="site-preview-content">
-                  <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
-                  <strong>{project.initials}</strong>
-                  <div className="site-lines"><i /><i /><i /></div>
-                  <span className="visit-project">View live site <Icon name="arrow" /></span>
+                <div className="site-live-frame" data-initials={project.initials}>
+                  <iframe
+                    src={project.url}
+                    title={`${project.name} website preview`}
+                    loading={index < 2 ? "eager" : "lazy"}
+                    tabIndex={-1}
+                  />
                 </div>
-              </a>
+                <a className="visit-project" href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name}`}>
+                  View live site <Icon name="arrow" />
+                </a>
+              </div>
               <div className="project-site-info">
                 <div>
                   <span>Website design &amp; development</span>

@@ -273,23 +273,42 @@ footer { padding: 60px 7vw 25px; background: #0e0d32; color: var(--white); }
 .archive-heading > p:last-child { max-width: 520px; margin: 0; color: #68697b; font-size: 15px; line-height: 1.8; }
 .live-project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px 34px; }
 .project-site-card > p { margin: 9px 0 0; color: #8a8a98; font-size: 10px; letter-spacing: .04em; }
-.site-preview { min-height: 430px; display: flex; flex-direction: column; overflow: hidden; position: relative; background: var(--project-bg); }
-.site-preview::after {
-  content: "";
-  width: 330px;
-  height: 330px;
-  position: absolute;
-  right: -100px;
-  bottom: -120px;
-  border: 1px solid var(--project-line);
-  border-radius: 50%;
-  box-shadow: 0 0 0 65px var(--project-halo);
-  transition: transform .5s ease;
-}
-.site-preview:hover::after { transform: scale(1.12); }
+.site-preview { height: 430px; display: flex; flex-direction: column; overflow: hidden; position: relative; background: var(--project-bg); box-shadow: inset 0 0 0 1px var(--project-line); }
 .site-browser-bar { height: 42px; padding: 0 17px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--project-line); background: rgba(255,255,255,.08); }
 .site-browser-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--project-muted); }
 .site-browser-bar span { margin-left: 10px; color: var(--project-muted); font-size: 8px; letter-spacing: .05em; }
+.site-live-frame { flex: 1; min-height: 0; overflow: hidden; position: relative; background: var(--project-bg); }
+.site-live-frame::before {
+  content: attr(data-initials);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--project-ink);
+  font-family: "DM Serif Display", serif;
+  font-size: 88px;
+}
+.site-live-frame iframe {
+  width: 200%;
+  height: 200%;
+  position: relative;
+  z-index: 1;
+  display: block;
+  border: 0;
+  background: var(--white);
+  pointer-events: none;
+  transform: scale(.5);
+  transform-origin: top left;
+}
+.site-preview::after {
+  content: "";
+  height: 90px;
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, rgba(16,16,62,.25));
+  pointer-events: none;
+}
 .site-preview-content { flex: 1; padding: 38px; display: flex; flex-direction: column; align-items: flex-start; position: relative; z-index: 1; color: var(--project-ink); }
 .project-index { color: var(--project-muted); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
 .site-preview-content > strong { margin: auto 0 18px; font-family: "DM Serif Display", serif; font-size: clamp(70px, 8vw, 118px); font-weight: 400; line-height: .8; letter-spacing: -.06em; }
@@ -297,7 +316,7 @@ footer { padding: 60px 7vw 25px; background: #0e0d32; color: var(--white); }
 .site-lines i { height: 3px; display: block; background: var(--project-line); }
 .site-lines i:nth-child(2) { width: 78%; }
 .site-lines i:nth-child(3) { width: 56%; }
-.visit-project { position: absolute; right: 30px; bottom: 30px; display: flex; align-items: center; gap: 9px; padding: 10px 14px; border-radius: 30px; color: var(--project-button-ink); background: var(--project-accent); font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s; }
+.visit-project { position: absolute; z-index: 3; right: 30px; bottom: 30px; display: flex; align-items: center; gap: 9px; padding: 10px 14px; border-radius: 30px; color: var(--project-button-ink); background: var(--project-accent); box-shadow: 0 8px 24px rgba(16,16,62,.18); font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s; }
 .site-preview:hover .visit-project { opacity: 1; transform: translateY(0); }
 .project-site-info { padding-top: 24px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .project-site-info > div > span { color: var(--purple); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
